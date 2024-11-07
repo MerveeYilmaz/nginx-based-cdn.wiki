@@ -1,4 +1,7 @@
 # NGINX BASED CDN 
+You can see the general flow of my Nginx based CDN in the diagram below.
+![NGNX_based-cdn](https://github.com/user-attachments/assets/3931980e-81e7-401b-985d-34bbb12dc5b9)
+
 
 ## General Information
 I implemented the entire project on Google Cloud. I set up an origin server to store the images. For this, I created a Compute Engine on Google Cloud and installed Nginx on it. I installed nginx-reverse-proxy servers using custom OpenResty image and imgproxy service on Google Kubernetes Engine (GKE).
@@ -290,3 +293,4 @@ _nodelay:_ Ensures requests in the burst pool are processed immediately instead 
 ## Horizontal Scaling
 I used cluster autoscaling on Google Cloud for the horizontal scaling of the cluster. For the pods, I used Kubernetes' HPA component. This service increases the number of replicas if the CPU usage of the Nginx pods exceeds 80%. You can view the related configuration in the repository.
 
+Note: I wasn't able to complete the parts for automatic deployment of the project and monitoring metrics with Grafana and Prometheus.
