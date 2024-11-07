@@ -265,4 +265,28 @@ python -m locust -f test.py --host=http://34.57.154.255 –worker
 
 **Note:** When we run tests locally, we might not get completely accurate results because our local machine has limited CPU, memory, and network resources. This means that when we try to simulate a large number of users, the machine can struggle, and it may not reflect real-world performance accurately. Load testing involves many concurrent users sending requests, and these hardware limits can slow things down or lead to missed requests. To get more realistic results, it's better to distribute the load across multiple machines, which gives a more accurate view of how the system performs under heavy traffic.
 
+## Rate Limiting 
+Below configuration define a zone with a rate limit of 10 requests per second per IP.
+```
+http { 
+limit_req_zone $binary_remote_addr zone=one:10m rate=10r/s;
+}
+```
+
+We can use this zone as below in the location block:
+```
+location ~* /resize/(\d+)x(\d+)/(.+\.(jpg|jpeg|png|gif))$ {
+   limit_req zone=one burst=20 nodelay
+...
+}
+```
+_zone=one:_ Specifies the zone defined earlier.
+
+_burst=20:_ Allows for bursts of up to 20 requests at once. This can accommodate short traffic spikes.
+
+_nodelay:_ Ensures requests in the burst pool are processed immediately instead of being delayed.
+
+
+## Horizontal Scaling
+I used cluster autoscaling on Google Cloud for the horizontal scaling of the cluster. For the pods, I used Kubernetes' HPA component. This service increases the number of replicas if the CPU usage of the Nginx pods exceeds 80%. You can view the related configuration in the repository.
 
