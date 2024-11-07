@@ -266,7 +266,6 @@ python -m locust -f test.py --host=http://34.57.154.255 –worker
 
 ```
 
-![WhatsApp Image 2024-11-07 at 23 57 33](https://github.com/user-attachments/assets/0d5b63b3-eca0-42d3-be10-6b4ca84e83b8)
 
 **Note:** When we run tests locally, we might not get completely accurate results because our local machine has limited CPU, memory, and network resources. This means that when we try to simulate a large number of users, the machine can struggle, and it may not reflect real-world performance accurately. Load testing involves many concurrent users sending requests, and these hardware limits can slow things down or lead to missed requests. To get more realistic results, it's better to distribute the load across multiple machines, which gives a more accurate view of how the system performs under heavy traffic.
 
